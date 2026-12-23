@@ -29,6 +29,9 @@ public class Shorturl {
     @GetMapping("/{code}")
     public ResponseEntity<Void> redirect(@PathVariable String code){
         String longUrl = urlService.getLongUrl(code);
+        if(longUrl == null){
+            return ResponseEntity.notFound().build();
+        }
         return ResponseEntity.status(HttpStatus.FOUND).location(URI.create(longUrl)).build();
     }
 
